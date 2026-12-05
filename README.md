@@ -6,7 +6,7 @@
 - 作品形态：**CLI 工具 + 规则引擎 + 可视化报告**
 - 依赖：**Node.js 18+，零第三方依赖**
 - 数据来源：**直接解析 `.eprj3` 文件夹工程**，可选接入 **嘉立创EDA CLI** 执行官方 DRC
-- 演示视频：**[GitHub Releases](https://github.com/xianjuanzi/eda-inspector/releases)**
+- 演示视频：**[v0.4.0 演示视频](https://github.com/xianjuanzi/eda-inspector/releases/tag/v0.4.0)**
 
 ---
 
