@@ -1,0 +1,33 @@
+﻿{
+  "name": "eda-inspector",
+  "version": "0.4.0",
+  "description": "嘉立创EDA专业版工程体检官：一键扫描 .eprj3 工程，定位位号、封装、网络与 BOM 问题并生成可视化报告",
+  "main": "src/index.js",
+  "bin": {
+    "eda-inspector": "bin/eda-inspector.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node bin/eda-inspector.js check demo/starwing-board --html demo/report.html",
+    "selfcheck": "node bin/eda-inspector.js check test/fixtures/defective --html test/fixtures/defective-report.html"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "easyeda",
+    "lceda",
+    "eprj3",
+    "dfm",
+    "eda",
+    "pcb",
+    "schematic",
+    "linter"
+  ],
+  "license": "MIT",
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ]
+}
