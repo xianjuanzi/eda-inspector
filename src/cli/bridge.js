@@ -132,28 +132,38 @@ for (let i = 0; i < 20; i += 1) {
   await sleep(500);
 }
 
-try { out.pages = await eda.dmt_Schematic.getAllSchematicPagesInfo(); }
-catch (e) { out.errors.push('pages: ' + e.message); }
-
-// DRC 依赖当前激活且已就绪的图页
-if (out.pages && out.pages.length) {
-  try {
-    const tabId = await eda.dmt_EditorControl.openDocument(out.pages[0].uuid);
-    if (tabId) {
-      await eda.dmt_EditorControl.waitForDocumentReady(tabId);
-      await eda.dmt_EditorControl.activateDocument(tabId);
-    }
-  } catch (e) { out.errors.push('activate: ' + e.message); }
+// 图页列表同样需要等待工程树构建完成
+for (let i = 0; i < 20; i += 1) {
+  try { out.pages = await eda.dmt_Schematic.getAllSchematicPagesInfo(); }
+  catch (e) { out.errors.push('pages: ' + e.message); }
+  if (out.pages && out.pages.length) break;
+  await sleep(500);
 }
 
-try { await eda.sch_Document.waitForAllDocsConsistent(); }
-catch (e) { out.errors.push('consistent: ' + e.message); }
+// DRC 依赖"已打开并激活"的图页，失败时重新打开再试一次
+const activateFirstPage = async () => {
+  const tabId = await eda.dmt_EditorControl.openDocument(out.pages[0].uuid);
+  if (!tabId) throw new Error('openDocument 未返回 tabId');
+  await eda.dmt_EditorControl.waitForDocumentReady(tabId);
+  const activated = await eda.dmt_EditorControl.activateDocument(tabId);
+  if (!activated) throw new Error('activateDocument 返回 false');
+  await sleep(800);
+  return tabId;
+};
 
-try { out.nets = await eda.sch_Net.getAllNetsName(); }
-catch (e) { out.errors.push('nets: ' + e.message); }
-
-try { out.drc = await eda.sch_Drc.check(true, false, true); }
-catch (e) { out.errors.push('drc: ' + e.message); }
+for (let attempt = 0; attempt < 3; attempt += 1) {
+  try {
+    if (out.pages && out.pages.length) await activateFirstPage();
+    try { await eda.sch_Document.waitForAllDocsConsistent(); }
+    catch (e) { out.errors.push('consistent: ' + e.message); }
+    out.nets = await eda.sch_Net.getAllNetsName();
+    out.drc = await eda.sch_Drc.check(true, false, true);
+    break;
+  } catch (e) {
+    out.errors.push('attempt' + (attempt + 1) + ': ' + e.message);
+    await sleep(1500);
+  }
+}
 
 return out;
 `;
@@ -222,6 +232,8 @@ function openAndProbe(cliPath, projectFile, headless) {
   }
 
   try {
+    // 工程树与画布首帧是异步构建的，落一小段等待再执行探针
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2500);
     return probeSession(cliPath, sessionId);
   } finally {
     runCli(cliPath, ['session', 'close', '--session', sessionId, '--destroy'], 60000);
