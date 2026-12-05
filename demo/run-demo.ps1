@@ -1,4 +1,4 @@
-# 演示录制辅助脚本：按回车逐步执行，方便录屏时不出错
+﻿# 演示录制辅助脚本：按回车逐步执行，方便录屏时不出错
 # 用法：在项目根目录执行  powershell -ExecutionPolicy Bypass -File demo/run-demo.ps1
 
 param(
@@ -38,3 +38,4 @@ if (Test-Path $RealProject) {
 Write-Host ""
 Write-Host "演示结束。按回车退出。" -ForegroundColor Green
 Read-Host | Out-Null
+
