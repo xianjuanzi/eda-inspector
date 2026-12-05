@@ -1,0 +1,5 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"PCB","uuid":"p000000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"PCB1","board":"b000000000000001"}|
+{"type":"COMPONENT","ticket":2,"id":"k000000000000001"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"AMS1117-3.3","Devices":"d000000000000001","FootprintName":"SOT-223","Footprints":"f000000000000001","Designator":"U1","Value":"AMS1117-3.3"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"k000000000000002"}||{"partId":"","x":220,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10uF","Devices":"d000000000000002","FootprintName":"C0805","Footprints":"f000000000000002","Designator":"C1","Value":"10uF"},"zIndex":2}|
+{"type":"WIRE","ticket":4,"id":"k000000000000011"}||{"net":"GND"}|

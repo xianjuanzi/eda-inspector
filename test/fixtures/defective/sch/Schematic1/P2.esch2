@@ -1,0 +1,8 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"a000000000000002","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P2 接口页","schematic":"s000000000000001","sort":1}|
+{"type":"COMPONENT","ticket":2,"id":"c000000000000021"}||{"partId":"","x":120,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"RC0603","Devices":"d000000000000021","FootprintName":"R0603","Footprints":"f000000000000021","SymbolName":"RES","Symbols":"y000000000000021"},"zIndex":1}|
+{"type":"ATTR","ticket":3,"id":"a000000000000031"}||{"parentId":"c000000000000021","key":"Designator","value":"U1"}|
+{"type":"ATTR","ticket":4,"id":"a000000000000032"}||{"parentId":"c000000000000021","key":"Value","value":"100R"}|
+{"type":"COMPONENT","ticket":5,"id":"c000000000000022"}||{"partId":"","x":220,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"USB-C-16P","Devices":"d000000000000022","FootprintName":"USB-C-16P","Footprints":"f000000000000022","SymbolName":"USB_C","Symbols":"y000000000000022","Designator":"J2","Value":"USB-C"},"zIndex":2}|
+{"type":"WIRE","ticket":6,"id":"w000000000000021"}||{"net":"GND"}|
+{"type":"WIRE","ticket":7,"id":"w000000000000022"}||{"net":"USB_DP"}|

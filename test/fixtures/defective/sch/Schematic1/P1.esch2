@@ -1,0 +1,18 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"a000000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P1 电源与主控","schematic":"s000000000000001","sort":0.5}|
+{"type":"COMPONENT","ticket":2,"id":"c000000000000001"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"AMS1117-3.3","Devices":"d000000000000001","FootprintName":"SOT-223","Footprints":"f000000000000001","SymbolName":"AMS1117","Symbols":"y000000000000001"},"zIndex":1}|
+{"type":"ATTR","ticket":3,"id":"a000000000000011"}||{"parentId":"c000000000000001","key":"Designator","value":"U1"}|
+{"type":"ATTR","ticket":4,"id":"a000000000000012"}||{"parentId":"c000000000000001","key":"Value","value":"AMS1117-3.3"}|
+{"type":"COMPONENT","ticket":5,"id":"c000000000000002"}||{"partId":"","x":220,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10uF","Devices":"d000000000000002","FootprintName":"C0603","Footprints":"f000000000000002","SymbolName":"CAP","Symbols":"y000000000000002","Designator":"C1","Value":"10uF"},"zIndex":2}|
+{"type":"COMPONENT","ticket":6,"id":"c000000000000003"}||{"partId":"","x":320,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","Devices":"d000000000000003","SymbolName":"RES","Symbols":"y000000000000003"},"zIndex":3}|
+{"type":"ATTR","ticket":7,"id":"a000000000000013"}||{"parentId":"c000000000000003","key":"Designator","value":"R5"}|
+{"type":"ATTR","ticket":8,"id":"a000000000000014"}||{"parentId":"c000000000000003","key":"Value","value":"10k"}|
+{"type":"COMPONENT","ticket":9,"id":"c000000000000004"}||{"partId":"","x":420,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"LED-RED","Devices":"d000000000000004","FootprintName":"LED0805","Footprints":"f000000000000004"},"zIndex":4}|
+{"type":"COMPONENT","ticket":10,"id":"c000000000000005"}||{"partId":"","x":520,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"RES","Devices":"d000000000000005","FootprintName":"R0603","Footprints":"f000000000000005","Designator":"电阻1","Value":"4.7k"},"zIndex":5}|
+{"type":"COMPONENT","ticket":11,"id":"c000000000000006"}||{"partId":"","x":620,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"SS34","Devices":"d000000000000006","FootprintName":"SMA","Footprints":"f000000000000006","Designator":"D1"},"zIndex":6}|
+{"type":"WIRE","ticket":12,"id":"w000000000000001"}||{"net":"GND"}|
+{"type":"WIRE","ticket":13,"id":"w000000000000002"}||{"net":"GND"}|
+{"type":"WIRE","ticket":14,"id":"w000000000000003"}||{"net":"VCC_3V3"}|
+{"type":"WIRE","ticket":15,"id":"w000000000000004"}||{"net":""}|
+{"type":"WIRE","ticket":16,"id":"w000000000000005"}||{"net":""}|
+{"type":"WIRE","ticket":17,"id":"w000000000000006"}||{"net":"3.3V SYS"}|

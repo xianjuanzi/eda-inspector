@@ -1,0 +1,10 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"b000000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P1 主控","schematic":"s000000000000009","sort":0.5}|
+{"type":"COMPONENT","ticket":2,"id":"c000000000000101"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"STM32F103C8T6","Devices":"d000000000000101","FootprintName":"LQFP-48","Footprints":"f000000000000101","SymbolName":"STM32F103","Symbols":"y000000000000101","Designator":"U1","Value":"STM32F103C8T6"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"c000000000000102"}||{"partId":"","x":220,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","Devices":"d000000000000102","FootprintName":"R0603","Footprints":"f000000000000102","SymbolName":"RES","Symbols":"y000000000000102","Designator":"R1","Value":"10k"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"c000000000000103"}||{"partId":"","x":320,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100nF","Devices":"d000000000000103","FootprintName":"C0603","Footprints":"f000000000000103","SymbolName":"CAP","Symbols":"y000000000000103","Designator":"C1","Value":"100nF"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"c000000000000104"}||{"partId":"","x":420,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"USB-C-16P","Devices":"d000000000000104","FootprintName":"USB-C-16P","Footprints":"f000000000000104","SymbolName":"USB_C","Symbols":"y000000000000104","Designator":"J1","Value":"USB-C"},"zIndex":4}|
+{"type":"WIRE","ticket":6,"id":"w000000000000101"}||{"net":"GND"}|
+{"type":"WIRE","ticket":7,"id":"w000000000000102"}||{"net":"VCC_3V3"}|
+{"type":"WIRE","ticket":8,"id":"w000000000000103"}||{"net":"USB_DP"}|
+{"type":"WIRE","ticket":9,"id":"w000000000000104"}||{"net":"USB_DM"}|
