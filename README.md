@@ -65,6 +65,9 @@ node bin/eda-inspector.js --help
 
 # 3. 体检内置演示工程并生成 HTML 报告
 node bin/eda-inspector.js check demo/starwing-board --html demo/report.html
+
+# 录屏演示：按回车逐步执行全部命令，避免录制时敲错
+powershell -ExecutionPolicy Bypass -File demo/run-demo.ps1
 ```
 
 终端输出（节选）：
