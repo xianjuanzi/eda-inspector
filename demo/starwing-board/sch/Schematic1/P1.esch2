@@ -1,0 +1,11 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"aa00000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P1 电源输入","schematic":"aa000000000000ff","sort":0.5}|
+{"type":"COMPONENT","ticket":2,"id":"cc00000000000001"}||{"partId":"","x":100,"y":60,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"TYPE-C-16P","Devices":"dd00000000000001","FootprintName":"USB-C-16P","Footprints":"ff00000000000001","SymbolName":"USB_C","Symbols":"yy00000000000001","Designator":"J1","Value":"USB-C 16P"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"cc00000000000002"}||{"partId":"","x":200,"y":60,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"SY8088","Devices":"dd00000000000002","FootprintName":"SOT-23-5","Footprints":"ff00000000000002","SymbolName":"SY8088","Symbols":"yy00000000000002","Designator":"U1","Value":"SY8088"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"cc00000000000003"}||{"partId":"","x":300,"y":60,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"22uF","Devices":"dd00000000000003","FootprintName":"C0805","Footprints":"ff00000000000003","SymbolName":"CAP","Symbols":"yy00000000000003","Designator":"C1","Value":"22uF"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"cc00000000000004"}||{"partId":"","x":400,"y":60,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10uF","Devices":"dd00000000000004","FootprintName":"C0603","Footprints":"ff00000000000004","SymbolName":"CAP","Symbols":"yy00000000000004","Designator":"C2","Value":"10uF"},"zIndex":4}|
+{"type":"COMPONENT","ticket":6,"id":"cc00000000000005"}||{"partId":"","x":500,"y":60,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100k","Devices":"dd00000000000005","FootprintName":"R0603","Footprints":"ff00000000000005","SymbolName":"RES","Symbols":"yy00000000000005","Designator":"R1","Value":"100k"},"zIndex":5}|
+{"type":"WIRE","ticket":7,"id":"ee00000000000001"}||{"net":"GND"}|
+{"type":"WIRE","ticket":8,"id":"ee00000000000002"}||{"net":"VCC_5V"}|
+{"type":"WIRE","ticket":9,"id":"ee00000000000003"}||{"net":"VCC_3V3"}|
+{"type":"WIRE","ticket":10,"id":"ee00000000000004"}||{"net":""}|

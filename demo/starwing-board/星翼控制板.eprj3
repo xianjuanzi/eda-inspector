@@ -1,0 +1,7 @@
+{
+  "name": "星翼控制板",
+  "version": "1.0.0",
+  "description": "演示用 3 页原理图 + 1 块 PCB，包含少量典型设计缺陷",
+  "boards": ["bb000000000000ff"],
+  "createdBy": "eda-inspector demo"
+}

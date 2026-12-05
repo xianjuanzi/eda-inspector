@@ -1,0 +1,10 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"aa00000000000003","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P3 接口与保护","schematic":"aa000000000000ff","sort":1.5}|
+{"type":"COMPONENT","ticket":2,"id":"cc00000000000021"}||{"partId":"","x":100,"y":260,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"USBLC6-2SC6","Devices":"dd00000000000021","FootprintName":"SOT-23-6","Footprints":"ff00000000000021","SymbolName":"USBLC6","Symbols":"yy00000000000021","Designator":"D1","Value":"USBLC6-2SC6"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"cc00000000000022"}||{"partId":"","x":200,"y":260,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"LED-BLUE","Devices":"dd00000000000022","FootprintName":"LED0805","Footprints":"ff00000000000022","SymbolName":"LED","Symbols":"yy00000000000022","Designator":"LED1","Value":"LED-BLUE"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"cc00000000000023"}||{"partId":"","x":300,"y":260,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"1k","Devices":"dd00000000000023","SymbolName":"RES","Symbols":"yy00000000000023","Designator":"R3","Value":"1k"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"cc00000000000024"}||{"partId":"","x":400,"y":260,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100nF","Devices":"dd00000000000024","FootprintName":"C0603","Footprints":"ff00000000000024","SymbolName":"CAP","Symbols":"yy00000000000024","Designator":"C3","Value":"100nF"},"zIndex":4}|
+{"type":"WIRE","ticket":6,"id":"ee00000000000021"}||{"net":"GND"}|
+{"type":"WIRE","ticket":7,"id":"ee00000000000022"}||{"net":"USB_DP"}|
+{"type":"WIRE","ticket":8,"id":"ee00000000000023"}||{"net":"USB_DM"}|
+{"type":"WIRE","ticket":9,"id":"ee00000000000024"}||{"net":"3V3 SYS"}|
