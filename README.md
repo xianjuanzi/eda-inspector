@@ -1,5 +1,7 @@
 # 嘉立创EDA 工程体检官（eda-inspector）
 
+#嘉立创EDA AI生态热身赛
+
 > 面向嘉立创EDA专业版 `.eprj3` 工程的自动化体检工具：一条命令扫出位号重复、封装缺失、悬空导线、网络命名不规范、BOM 对不上、PCB 未同步等问题，并生成可直接发给同事的 HTML 报告。
 
 - 参赛赛道：**工具生态赛道**
@@ -58,7 +60,7 @@
 
 ```bash
 # 1. 获取代码
-git clone <你的仓库地址> eda-inspector
+git clone https://github.com/xianjuanzi/eda-inspector.git
 cd eda-inspector
 
 # 2. 无需 npm install，直接运行
@@ -178,6 +180,8 @@ npm test
 # 或
 node --test
 ```
+
+预期结果：**13 个测试全部通过（13 passed / 0 failed）**。
 
 覆盖点：
 
