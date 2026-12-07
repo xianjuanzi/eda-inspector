@@ -1,0 +1,9 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"b100000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P1 电源输入","schematic":"s100000000000001","sort":0.5}|
+{"type":"COMPONENT","ticket":2,"id":"c100000000000001"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100uF","Devices":"d100000000000001","FootprintName":"CP_Elec_8x10","Footprints":"f100000000000001","SymbolName":"CAP_POL","Symbols":"y100000000000001","Designator":"C1","Value":"100uF"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"c100000000000002"}||{"partId":"","x":220,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"SS54","Devices":"d100000000000002","FootprintName":"SMA","Footprints":"f100000000000002","SymbolName":"DIODE","Symbols":"y100000000000002","Designator":"D1","Value":"SS54"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"c100000000000003"}||{"partId":"","x":320,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","Devices":"d100000000000003","FootprintName":"R0603","Footprints":"f100000000000003","SymbolName":"RES","Symbols":"y100000000000003","Designator":"R1","Value":"10k"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"c100000000000004"}||{"partId":"","x":420,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"TPS5430","Devices":"d100000000000004","FootprintName":"HSOP-8","Footprints":"f100000000000004","SymbolName":"DC_DC","Symbols":"y100000000000004","Designator":"U1","Value":"TPS5430"},"zIndex":4}|
+{"type":"WIRE","ticket":6,"id":"w100000000000001"}||{"net":"VIN_24V"}|
+{"type":"WIRE","ticket":7,"id":"w100000000000002"}||{"net":"GND"}|
+{"type":"WIRE","ticket":8,"id":"w100000000000003"}||{"net":"SW_NODE"}|

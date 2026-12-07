@@ -1,0 +1,238 @@
+{
+  "tool": {
+    "name": "嘉立创EDA 工程体检官",
+    "package": "eda-inspector",
+    "version": "0.4.0"
+  },
+  "generatedAt": "2026-12-07T12:30:24.100Z",
+  "engine": "file",
+  "project": {
+    "name": "电源管理板-漏改版本",
+    "root": "D:\\TRAEwork2\\eda-inspector\\demo\\power-board",
+    "indexFile": "D:\\TRAEwork2\\eda-inspector\\demo\\power-board\\电源管理板-漏改版本.eprj3",
+    "schematicFiles": [
+      "sch/Schematic1/P1.esch2",
+      "sch/Schematic1/P2.esch2"
+    ],
+    "pcbFiles": [
+      "pcb/电源主板.epcb2"
+    ],
+    "diagnostics": []
+  },
+  "bomFile": "D:\\TRAEwork2\\eda-inspector\\demo\\power-board\\Bom.csv",
+  "stats": {
+    "schematicFiles": 2,
+    "pcbFiles": 1,
+    "pageCount": 2,
+    "componentCount": 9,
+    "wireCount": 6,
+    "netCount": 4,
+    "pcbComponentCount": 2
+  },
+  "score": {
+    "score": 45,
+    "grade": "D",
+    "gradeText": "不合格",
+    "counts": {
+      "error": 5,
+      "warning": 5,
+      "info": 1
+    },
+    "deductions": {
+      "error": 40,
+      "warning": 15,
+      "info": 0
+    },
+    "labels": {
+      "error": "错误",
+      "warning": "警告",
+      "info": "提示"
+    }
+  },
+  "findings": [
+    {
+      "ruleId": "R004",
+      "ruleName": "位号唯一性",
+      "category": "位号与器件",
+      "severity": "error",
+      "message": "位号 U1 重复出现 2 次",
+      "detail": "sch/Schematic1/P1.esch2 / P1 电源输入（TPS5430）；sch/Schematic1/P2.esch2 / P2 DC-DC 输出（LM2596）",
+      "location": "sch/Schematic1/P1.esch2、sch/Schematic1/P2.esch2",
+      "suggestion": "为重复器件重新编号（工具 - 标注），确保每个器件位号唯一。"
+    },
+    {
+      "ruleId": "R007",
+      "ruleName": "封装绑定",
+      "category": "封装与PCB",
+      "severity": "error",
+      "message": "器件未绑定封装：R5",
+      "detail": "器件：10k，所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "在器件属性中为它指定封装；若为测试点或安装孔，请使用机械类封装并加入 BOM 例外。"
+    },
+    {
+      "ruleId": "R009",
+      "ruleName": "悬空导线",
+      "category": "网络与连接",
+      "severity": "error",
+      "message": "存在 1 段未命名导线",
+      "detail": "所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "为导线命名网络，或删除多余的悬空线段；跨页连接请使用网络标签。"
+    },
+    {
+      "ruleId": "R011",
+      "ruleName": "BOM 一致性",
+      "category": "BOM 与采购",
+      "severity": "error",
+      "message": "BOM 缺少 3 个原理图位号",
+      "detail": "电阻2、R5、C3",
+      "location": "BOM 文件",
+      "suggestion": "重新导出 BOM，或检查这些器件是否被设为不加入 BOM。"
+    },
+    {
+      "ruleId": "R011",
+      "ruleName": "BOM 一致性",
+      "category": "BOM 与采购",
+      "severity": "error",
+      "message": "BOM 中有 1 个位号不在原理图内",
+      "detail": "C99",
+      "location": "BOM 文件",
+      "suggestion": "确认 BOM 是否来自旧版本工程，删除已移除器件的行。"
+    },
+    {
+      "ruleId": "R005",
+      "ruleName": "位号完整性",
+      "category": "位号与器件",
+      "severity": "warning",
+      "message": "器件缺少位号",
+      "detail": "器件：LED-GREEN，所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "执行「工具 - 标注」为器件分配位号；若为网络符号可忽略。"
+    },
+    {
+      "ruleId": "R006",
+      "ruleName": "位号规范",
+      "category": "位号与器件",
+      "severity": "warning",
+      "message": "位号格式不规范：电阻2",
+      "detail": "所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "改为 C1、R10、U3A 这类「前缀 + 数字」形式，避免使用中文或特殊符号。"
+    },
+    {
+      "ruleId": "R008",
+      "ruleName": "器件值完整",
+      "category": "位号与器件",
+      "severity": "warning",
+      "message": "器件缺少型号或数值：C3",
+      "detail": "器件：CAP",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "在属性中补充 Value / 型号字段，便于 BOM 与立创商城选型。"
+    },
+    {
+      "ruleId": "R010",
+      "ruleName": "网络命名规范",
+      "category": "网络与连接",
+      "severity": "warning",
+      "message": "网络名不规范：5V RAIL",
+      "detail": "包含空格、以数字开头；涉及 1 段导线",
+      "location": "P2 DC-DC 输出",
+      "suggestion": "使用 VCC_3V3、USB_DP 这类大写字母与下划线组合的命名。"
+    },
+    {
+      "ruleId": "R012",
+      "ruleName": "PCB 与原理图一致",
+      "category": "封装与PCB",
+      "severity": "warning",
+      "message": "原理图有 5 个器件未出现在 PCB",
+      "detail": "R1、U1、电阻2、R5、C3",
+      "location": "pcb/",
+      "suggestion": "执行「设计 - 更新/转换 PCB」，把新增器件同步到 PCB。"
+    },
+    {
+      "ruleId": "R014",
+      "ruleName": "工程规模概览",
+      "category": "概览",
+      "severity": "info",
+      "message": "共检查 2 个原理图文件、9 个器件、4 个网络",
+      "detail": "PCB 文件 1 个，PCB 器件 2 个，导线 6 段",
+      "location": "工程概览",
+      "suggestion": "若数量与预期不符，请确认工程是否为最新版本。"
+    }
+  ],
+  "topFixes": [
+    {
+      "ruleId": "R004",
+      "ruleName": "位号唯一性",
+      "category": "位号与器件",
+      "severity": "error",
+      "message": "位号 U1 重复出现 2 次",
+      "detail": "sch/Schematic1/P1.esch2 / P1 电源输入（TPS5430）；sch/Schematic1/P2.esch2 / P2 DC-DC 输出（LM2596）",
+      "location": "sch/Schematic1/P1.esch2、sch/Schematic1/P2.esch2",
+      "suggestion": "为重复器件重新编号（工具 - 标注），确保每个器件位号唯一。"
+    },
+    {
+      "ruleId": "R007",
+      "ruleName": "封装绑定",
+      "category": "封装与PCB",
+      "severity": "error",
+      "message": "器件未绑定封装：R5",
+      "detail": "器件：10k，所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "在器件属性中为它指定封装；若为测试点或安装孔，请使用机械类封装并加入 BOM 例外。"
+    },
+    {
+      "ruleId": "R009",
+      "ruleName": "悬空导线",
+      "category": "网络与连接",
+      "severity": "error",
+      "message": "存在 1 段未命名导线",
+      "detail": "所在页面：P2 DC-DC 输出",
+      "location": "sch/Schematic1/P2.esch2#P2 DC-DC 输出",
+      "suggestion": "为导线命名网络，或删除多余的悬空线段；跨页连接请使用网络标签。"
+    },
+    {
+      "ruleId": "R011",
+      "ruleName": "BOM 一致性",
+      "category": "BOM 与采购",
+      "severity": "error",
+      "message": "BOM 缺少 3 个原理图位号",
+      "detail": "电阻2、R5、C3",
+      "location": "BOM 文件",
+      "suggestion": "重新导出 BOM，或检查这些器件是否被设为不加入 BOM。"
+    },
+    {
+      "ruleId": "R011",
+      "ruleName": "BOM 一致性",
+      "category": "BOM 与采购",
+      "severity": "error",
+      "message": "BOM 中有 1 个位号不在原理图内",
+      "detail": "C99",
+      "location": "BOM 文件",
+      "suggestion": "确认 BOM 是否来自旧版本工程，删除已移除器件的行。"
+    }
+  ],
+  "pages": [
+    {
+      "file": "sch/Schematic1/P1.esch2",
+      "path": "D:\\TRAEwork2\\eda-inspector\\demo\\power-board\\sch\\Schematic1\\P1.esch2",
+      "pages": [
+        "P1 电源输入"
+      ],
+      "documentCount": 1,
+      "componentCount": 4,
+      "wireCount": 3
+    },
+    {
+      "file": "sch/Schematic1/P2.esch2",
+      "path": "D:\\TRAEwork2\\eda-inspector\\demo\\power-board\\sch\\Schematic1\\P2.esch2",
+      "pages": [
+        "P2 DC-DC 输出"
+      ],
+      "documentCount": 1,
+      "componentCount": 5,
+      "wireCount": 3
+    }
+  ]
+}

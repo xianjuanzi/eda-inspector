@@ -1,0 +1,5 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"bf00000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P1 损坏页","schematic":"sf00000000000001","sort":0.5}|
+{"type":"COMPONENT","ticket":2,"id":"cf00000000000001"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","Devices":"df00000000000001","FootprintName":"R0603","Footprints":"ff00000000000001","Designator":"R1","Value":"10k"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"cf00000000000002"||{"partId":"","x":220,"y":80}
+{"type":"WIRE","ticket":4,"id":"wf00000000000001"}||{"net":"GND"}|

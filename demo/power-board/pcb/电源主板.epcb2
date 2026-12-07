@@ -1,0 +1,5 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"PCB","uuid":"p100000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"电源主板","board":"bb000000000001ff","layerCount":4}|
+{"type":"COMPONENT","ticket":2,"id":"k100000000000001"}||{"partId":"","x":120,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100uF","Devices":"d100000000000001","FootprintName":"CP_Elec_8x10","Footprints":"f100000000000001","Designator":"C1","Value":"100uF"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"k100000000000002"}||{"partId":"","x":220,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"SS54","Devices":"d100000000000002","FootprintName":"SMA","Footprints":"f100000000000002","Designator":"D1","Value":"SS54"},"zIndex":2}|
+{"type":"WIRE","ticket":4,"id":"k100000000000011"}||{"net":"GND"}|

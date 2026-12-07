@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工程体检报告 · 电源管理板-漏改版本</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--brand:#0f766e;
+--err:#dc2626;--warn:#d97706;--info:#0891b2;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+h1{margin:0;font-size:24px;letter-spacing:.5px;}
+h1 small{display:block;margin-top:6px;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0;}
+.meta{text-align:right;font-size:12px;color:var(--muted);}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+.card .k{font-size:12px;color:var(--muted);letter-spacing:.4px;}
+.card .v{font-size:26px;font-weight:700;margin-top:6px;}
+.card .v small{font-size:13px;font-weight:400;color:var(--muted);margin-left:4px;}
+.score-wrap{display:grid;grid-template-columns:220px 1fr;gap:20px;margin-bottom:22px;}
+@media(max-width:760px){.score-wrap{grid-template-columns:1fr;}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;}
+.ring{width:170px;height:170px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
+background:conic-gradient(#dc2626 162deg,#e5e7eb 0deg);position:relative;}
+.ring::after{content:"";position:absolute;inset:14px;background:var(--card);border-radius:50%;}
+.ring div{position:relative;text-align:center;}
+.ring .big{font-size:40px;font-weight:800;line-height:1;}
+.ring .sub{font-size:12px;color:var(--muted);margin-top:6px;}
+.grade{text-align:center;margin-top:12px;font-weight:600;color:#dc2626;}
+.bar-row{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.bar-label{width:52px;font-size:13px;color:var(--muted);}
+.bar{flex:1;height:10px;background:#eef1f4;border-radius:999px;overflow:hidden;}
+.bar i{display:block;height:100%;border-radius:999px;}
+.bar i.err{background:var(--err);} .bar i.warn{background:var(--warn);} .bar i.info{background:var(--info);}
+.bar-count{width:34px;text-align:right;font-variant-numeric:tabular-nums;}
+h2{font-size:16px;margin:30px 0 12px;letter-spacing:.4px;}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;}
+th,td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);}
+th{background:#f9fafb;font-weight:600;color:#374151;white-space:nowrap;}
+tr:last-child td{border-bottom:none;}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);}
+.msg{font-weight:600;}
+.detail{color:var(--muted);font-size:12px;margin-top:4px;word-break:break-word;}
+.loc{color:var(--muted);font-size:12px;}
+.fix{color:#0f766e;font-size:12px;}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;color:#fff;white-space:nowrap;}
+.tag.err{background:var(--err);} .tag.warn{background:var(--warn);} .tag.info{background:var(--info);}
+ol.fix-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;}
+ol.fix-list li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;}
+ol.fix-list .num{flex:0 0 24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;}
+.fix-title{font-weight:600;}
+.fix-note{color:var(--muted);font-size:12px;margin-top:2px;}
+.files{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.files span{background:#eef2f7;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-family:ui-monospace,Consolas,monospace;}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.ok{padding:16px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;color:#065f46;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>工程体检报告<small>电源管理板-漏改版本</small></h1>
+  <div class="meta">生成时间 2026/12/7 20:30:24<br>检查引擎 离线文件解析<br>D:\TRAEwork2\eda-inspector\demo\power-board</div>
+</header>
+
+<div class="cards">
+  <div class="card"><div class="k">原理图文件</div><div class="v">2</div></div>
+  <div class="card"><div class="k">器件总数</div><div class="v">9</div></div>
+  <div class="card"><div class="k">网络总数</div><div class="v">4</div></div>
+  <div class="card"><div class="k">PCB 文件</div><div class="v">1</div></div>
+  <div class="card"><div class="k">问题总数</div><div class="v">11<small>项</small></div></div>
+</div>
+
+<div class="score-wrap">
+  <div class="panel">
+    <div class="ring"><div><div class="big">45</div><div class="sub">健康分 / 100</div></div></div>
+    <div class="grade">等级 D · 不合格</div>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">问题分布</h2>
+    <div class="bar-row"><span class="bar-label">错误</span><div class="bar"><i class="err" style="width:100%"></i></div><span class="bar-count">5</span></div>
+    <div class="bar-row"><span class="bar-label">警告</span><div class="bar"><i class="warn" style="width:100%"></i></div><span class="bar-count">5</span></div>
+    <div class="bar-row"><span class="bar-label">提示</span><div class="bar"><i class="info" style="width:20%"></i></div><span class="bar-count">1</span></div>
+    <p style="color:var(--muted);font-size:12px;margin:16px 0 0">
+      计分规则：每个错误扣 8 分，每个警告扣 3 分，提示不扣分。90 分以上视为可直接投产。
+    </p>
+  </div>
+</div>
+
+<h2>优先处理</h2><ol class="fix-list"><li><span class="num">1</span><div><div class="fix-title">位号 U1 重复出现 2 次</div><div class="fix-note">为重复器件重新编号（工具 - 标注），确保每个器件位号唯一。</div></div></li>
+<li><span class="num">2</span><div><div class="fix-title">器件未绑定封装：R5</div><div class="fix-note">在器件属性中为它指定封装；若为测试点或安装孔，请使用机械类封装并加入 BOM 例外。</div></div></li>
+<li><span class="num">3</span><div><div class="fix-title">存在 1 段未命名导线</div><div class="fix-note">为导线命名网络，或删除多余的悬空线段；跨页连接请使用网络标签。</div></div></li>
+<li><span class="num">4</span><div><div class="fix-title">BOM 缺少 3 个原理图位号</div><div class="fix-note">重新导出 BOM，或检查这些器件是否被设为不加入 BOM。</div></div></li>
+<li><span class="num">5</span><div><div class="fix-title">BOM 中有 1 个位号不在原理图内</div><div class="fix-note">确认 BOM 是否来自旧版本工程，删除已移除器件的行。</div></div></li></ol>
+
+<h2>检查明细</h2>
+<table><thead><tr><th>级别</th><th>规则</th><th>检查项</th><th>问题</th><th>位置</th><th>修复建议</th></tr></thead><tbody><tr class="err"><td><span class="tag err">错误</span></td><td class="mono">R004</td><td>位号唯一性</td><td><div class="msg">位号 U1 重复出现 2 次</div><div class="detail">sch/Schematic1/P1.esch2 / P1 电源输入（TPS5430）；sch/Schematic1/P2.esch2 / P2 DC-DC 输出（LM2596）</div></td><td class="loc">sch/Schematic1/P1.esch2、sch/Schematic1/P2.esch2</td><td class="fix">为重复器件重新编号（工具 - 标注），确保每个器件位号唯一。</td></tr>
+<tr class="err"><td><span class="tag err">错误</span></td><td class="mono">R007</td><td>封装绑定</td><td><div class="msg">器件未绑定封装：R5</div><div class="detail">器件：10k，所在页面：P2 DC-DC 输出</div></td><td class="loc">sch/Schematic1/P2.esch2#P2 DC-DC 输出</td><td class="fix">在器件属性中为它指定封装；若为测试点或安装孔，请使用机械类封装并加入 BOM 例外。</td></tr>
+<tr class="err"><td><span class="tag err">错误</span></td><td class="mono">R009</td><td>悬空导线</td><td><div class="msg">存在 1 段未命名导线</div><div class="detail">所在页面：P2 DC-DC 输出</div></td><td class="loc">sch/Schematic1/P2.esch2#P2 DC-DC 输出</td><td class="fix">为导线命名网络，或删除多余的悬空线段；跨页连接请使用网络标签。</td></tr>
+<tr class="err"><td><span class="tag err">错误</span></td><td class="mono">R011</td><td>BOM 一致性</td><td><div class="msg">BOM 缺少 3 个原理图位号</div><div class="detail">电阻2、R5、C3</div></td><td class="loc">BOM 文件</td><td class="fix">重新导出 BOM，或检查这些器件是否被设为不加入 BOM。</td></tr>
+<tr class="err"><td><span class="tag err">错误</span></td><td class="mono">R011</td><td>BOM 一致性</td><td><div class="msg">BOM 中有 1 个位号不在原理图内</div><div class="detail">C99</div></td><td class="loc">BOM 文件</td><td class="fix">确认 BOM 是否来自旧版本工程，删除已移除器件的行。</td></tr>
+<tr class="warn"><td><span class="tag warn">警告</span></td><td class="mono">R005</td><td>位号完整性</td><td><div class="msg">器件缺少位号</div><div class="detail">器件：LED-GREEN，所在页面：P2 DC-DC 输出</div></td><td class="loc">sch/Schematic1/P2.esch2#P2 DC-DC 输出</td><td class="fix">执行「工具 - 标注」为器件分配位号；若为网络符号可忽略。</td></tr>
+<tr class="warn"><td><span class="tag warn">警告</span></td><td class="mono">R006</td><td>位号规范</td><td><div class="msg">位号格式不规范：电阻2</div><div class="detail">所在页面：P2 DC-DC 输出</div></td><td class="loc">sch/Schematic1/P2.esch2#P2 DC-DC 输出</td><td class="fix">改为 C1、R10、U3A 这类「前缀 + 数字」形式，避免使用中文或特殊符号。</td></tr>
+<tr class="warn"><td><span class="tag warn">警告</span></td><td class="mono">R008</td><td>器件值完整</td><td><div class="msg">器件缺少型号或数值：C3</div><div class="detail">器件：CAP</div></td><td class="loc">sch/Schematic1/P2.esch2#P2 DC-DC 输出</td><td class="fix">在属性中补充 Value / 型号字段，便于 BOM 与立创商城选型。</td></tr>
+<tr class="warn"><td><span class="tag warn">警告</span></td><td class="mono">R010</td><td>网络命名规范</td><td><div class="msg">网络名不规范：5V RAIL</div><div class="detail">包含空格、以数字开头；涉及 1 段导线</div></td><td class="loc">P2 DC-DC 输出</td><td class="fix">使用 VCC_3V3、USB_DP 这类大写字母与下划线组合的命名。</td></tr>
+<tr class="warn"><td><span class="tag warn">警告</span></td><td class="mono">R012</td><td>PCB 与原理图一致</td><td><div class="msg">原理图有 5 个器件未出现在 PCB</div><div class="detail">R1、U1、电阻2、R5、C3</div></td><td class="loc">pcb/</td><td class="fix">执行「设计 - 更新/转换 PCB」，把新增器件同步到 PCB。</td></tr>
+<tr class="info"><td><span class="tag info">提示</span></td><td class="mono">R014</td><td>工程规模概览</td><td><div class="msg">共检查 2 个原理图文件、9 个器件、4 个网络</div><div class="detail">PCB 文件 1 个，PCB 器件 2 个，导线 6 段</div></td><td class="loc">工程概览</td><td class="fix">若数量与预期不符，请确认工程是否为最新版本。</td></tr></tbody></table>
+
+<h2>本次扫描文件</h2>
+<div class="files"><span>sch/Schematic1/P1.esch2</span><span>sch/Schematic1/P2.esch2</span><span>pcb/电源主板.epcb2</span></div>
+
+<footer>
+  <span>嘉立创EDA 工程体检官 v0.4.0 · 14 条静态规则 + 官方 DRC 汇总 · 覆盖位号、封装、网络、BOM 与 PCB 一致性</span>
+  <span>报告文件：power-board-report.html</span>
+</footer>
+</div>
+</body>
+</html>

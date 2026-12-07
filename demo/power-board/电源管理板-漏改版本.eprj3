@@ -1,0 +1,7 @@
+{
+  "name": "电源管理板-漏改版本",
+  "version": "1.0.0",
+  "description": "第二个独立案例：4 层电源板，2 页原理图 + 1 块 PCB，缺陷类型与演示工程完全不同",
+  "boards": ["bb000000000001ff"],
+  "createdBy": "eda-inspector demo"
+}

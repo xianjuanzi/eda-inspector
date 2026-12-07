@@ -27,6 +27,11 @@ function scoreFindings(findings) {
   if (score >= 90) {
     grade = 'A';
     gradeText = '可直接投产';
+    // 只要存在错误，就不给出「可直接投产」结论
+    if (counts.error > 0) {
+      grade = 'B';
+      gradeText = '存在错误，需修复后投产';
+    }
   } else if (score >= 75) {
     grade = 'B';
     gradeText = '轻微问题，建议修复后投产';

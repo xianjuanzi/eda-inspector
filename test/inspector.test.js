@@ -15,6 +15,7 @@ const { scoreFindings } = require('../src/core/score');
 const DEFECTIVE = path.join(__dirname, 'fixtures', 'defective');
 const CLEAN = path.join(__dirname, 'fixtures', 'clean');
 const REAL = path.join(__dirname, 'fixtures', 'real');
+const BROKEN = path.join(__dirname, 'fixtures', 'broken');
 
 test('工程加载：识别 .eprj3 索引与设计文件', () => {
   const project = loadProject(DEFECTIVE);
@@ -73,6 +74,26 @@ test('真实工程：解析 v4.1 导出的器件、封装、型号与图页标�
       /Drawing-Symbol/.test(String(finding.detail))
   );
   assert.strictEqual(falsePositive.length, 0, '标题栏特殊器件不应触发位号/封装类告警');
+});
+
+test('损坏工程：命中 R013，且存在错误时不会给出可直接投产等级', () => {
+  const report = inspect(BROKEN);
+  const ids = new Set(report.findings.map((finding) => finding.ruleId));
+  assert.ok(ids.has('R013'), '应命中文档语法规则 R013');
+  assert.strictEqual(report.score.counts.error, 1);
+  assert.notStrictEqual(report.score.grade, 'A', '存在错误时不应评为 A');
+});
+
+test('不支持的单文件工程：给出明确提示，且不评为可投产', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eda-unsupported-'));
+  fs.writeFileSync(path.join(dir, '旧工程.eprj2'), 'PK dummy', 'utf8');
+  const report = inspect(dir);
+  const ids = new Set(report.findings.map((finding) => finding.ruleId));
+  assert.ok(ids.has('R001'), '应提示缺少 .eprj3 索引');
+  assert.ok(ids.has('R003'), '应提示没有可解析的原理图');
+  assert.strictEqual(report.score.grade, 'D');
+  assert.strictEqual(report.score.evaluable, false);
+  fs.rmSync(dir, { recursive: true, force: true });
 });
 
 test('评分规则：错误扣 8 分、警告扣 3 分', () => {

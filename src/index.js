@@ -52,12 +52,21 @@ function inspect(projectPath, options = {}) {
     }
   }
 
-  return buildReport({
+  const report = buildReport({
     project,
     design,
     findings,
     options: { ...options, engine: usedEngine },
   });
+
+  // 工程内没有任何可解析器件时，不给出「可投产」类结论
+  if (!design.stats.componentCount) {
+    report.score.grade = 'D';
+    report.score.gradeText = '无法评估：工程内没有可解析的器件';
+    report.score.evaluable = false;
+  }
+
+  return report;
 }
 
 module.exports = {

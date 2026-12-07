@@ -1,0 +1,10 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","uuid":"b100000000000002","client":"0"}|
+{"type":"META","ticket":1}||{"name":"P2 DC-DC 输出","schematic":"s100000000000001","sort":1}|
+{"type":"COMPONENT","ticket":2,"id":"c100000000000021"}||{"partId":"","x":120,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"LM2596","Devices":"d100000000000021","FootprintName":"TO-263","Footprints":"f100000000000021","SymbolName":"DC_DC","Symbols":"y100000000000021","Designator":"U1","Value":"LM2596"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"c100000000000022"}||{"partId":"","x":220,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"4.7k","Devices":"d100000000000022","FootprintName":"R0603","Footprints":"f100000000000022","SymbolName":"RES","Symbols":"y100000000000022","Designator":"电阻2","Value":"4.7k"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"c100000000000023"}||{"partId":"","x":320,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"LED-GREEN","Devices":"d100000000000023","FootprintName":"LED0805","Footprints":"f100000000000023","SymbolName":"LED","Symbols":"y100000000000023","Value":"GREEN"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"c100000000000024"}||{"partId":"","x":420,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","Devices":"d100000000000024","SymbolName":"RES","Symbols":"y100000000000024","Designator":"R5","Value":"10k"},"zIndex":4}|
+{"type":"COMPONENT","ticket":6,"id":"c100000000000025"}||{"partId":"","x":520,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"CAP","Devices":"d100000000000025","FootprintName":"C0603","Footprints":"f100000000000025","SymbolName":"CAP","Symbols":"y100000000000025","Designator":"C3"},"zIndex":5}|
+{"type":"WIRE","ticket":7,"id":"w100000000000021"}||{"net":"GND"}|
+{"type":"WIRE","ticket":8,"id":"w100000000000022"}||{"net":"5V RAIL"}|
+{"type":"WIRE","ticket":9,"id":"w100000000000023"}||{"net":""}|
