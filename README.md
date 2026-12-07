@@ -52,7 +52,31 @@
 | R101 | 官方 DRC 告警 | 警告 | CLI 实时模式，悬空引脚、越界图元等告警 |
 
 评分规则：每个错误扣 8 分，每个警告扣 3 分，提示不扣分。  
-等级：**A ≥ 90 可直接投产 / B ≥ 75 轻微问题 / C ≥ 60 存在风险 / D < 60 不合格**。
+等级：**A ≥ 90 可直接投产 / B ≥ 75 轻微问题 / C ≥ 60 存在风险 / D < 60 不合格**。  
+存在错误时最高只评 **B**，工程内没有可解析器件时直接标为 **D（无法评估）**，避免误给「可投产」结论。
+
+---
+
+## 2.1 多工程案例（通用性验证）
+
+同一套规则已在 6 个相互独立的工程上验证，覆盖不同板型、不同缺陷组合和异常输入，详见 **[docs/CASES.md](docs/CASES.md)**：
+
+| 工程 | 类型 | 结果 |
+| --- | --- | --- |
+| `demo/starwing-board` | 3 页原理图 + PCB 控制板 | 81 分 B（缺封装、悬空导线、网络名不规范） |
+| `demo/power-board` | 2 页原理图 + 4 层 PCB 电源板 | 45 分 D（跨页位号重复、BOM 缺项/多项、PCB 未同步） |
+| `test/fixtures/clean` | 健康对照板 | 100 分 A，无误报 |
+| `test/fixtures/real` | 4.1.126 真实导出工程 | 离线 100 分 A；实时 97 分 A（5 条官方 DRC 告警） |
+| `test/fixtures/broken` | 记录行损坏 | R013 定位到行号，不中断体检 |
+| 仅含 `.eprj2` 的目录 | 不支持格式 | R001 + R003，等级 D「无法评估」 |
+
+---
+
+## 2.2 适用范围
+
+- **支持**：专业版 `.eprj3` 文件夹工程（`.esch2` / `.epcb2` / `.epan2`）、可选 BOM CSV、可选 CLI 实时 DRC。
+- **不支持但会明确提示**：`.eprj2` / `.epro2` 单文件工程、标准版云端工程、电气仿真与封装库几何校验。
+- 详细边界与处理方式见 [docs/CASES.md](docs/CASES.md#3-异常与边界处理)。
 
 ---
 
@@ -68,6 +92,9 @@ node bin/eda-inspector.js --help
 
 # 3. 体检内置演示工程并生成 HTML 报告
 node bin/eda-inspector.js check demo/starwing-board --html demo/report.html
+
+# 4. 换一块板验证同一套规则（含 BOM 比对）
+node bin/eda-inspector.js check demo/power-board --bom demo/power-board/Bom.csv
 
 # 录屏演示：按回车逐步执行全部命令，避免录制时敲错
 powershell -ExecutionPolicy Bypass -File demo/run-demo.ps1
@@ -167,8 +194,9 @@ eda-inspector/
 │   │   └── report.js           文本 / JSON / HTML 报告
 │   └── cli/bridge.js           lceda-pro CLI 桥接（doctor/open/invoke/close）
 ├── demo/starwing-board/        演示工程（3 页原理图 + 1 块 PCB）
-├── test/                       13 个自动化测试 + 3 套夹具工程（含真实导出工程）
-└── docs/                       验收表、设计说明、演示脚本、立项文案
+├── demo/power-board/           第二个案例：4 层电源板（不同缺陷组合）
+├── test/                       15 个自动化测试 + 4 套夹具工程（含真实导出工程）
+└── docs/                       验收表、多工程案例、设计说明、演示脚本、立项与提交文案
 ```
 
 ---
@@ -181,7 +209,7 @@ npm test
 node --test
 ```
 
-预期结果：**13 个测试全部通过（13 passed / 0 failed）**。
+预期结果：**15 个测试全部通过（15 passed / 0 failed）**。
 
 覆盖点：
 
@@ -189,13 +217,18 @@ node --test
 - 内嵌 `attrs` 与独立 `ATTR` 两种属性写法；
 - 缺陷工程能命中 9 条规则；
 - 健康工程 0 错误 0 警告、得分 100；
-- 评分公式与等级；
+- 评分公式、等级封顶与「无法评估」；
+- 真实导出工程字段兼容；
+- 损坏记录命中 R013；
+- 不支持格式给出明确提示；
 - HTML / JSON 报告产物。
 
 夹具工程：
 
 - `test/fixtures/defective`：故意植入位号重复、缺封装、悬空导线、BOM 不一致等缺陷；
-- `test/fixtures/clean`：全部合规，作为对照。
+- `test/fixtures/clean`：全部合规，作为对照；
+- `test/fixtures/real`：嘉立创EDA 4.1.126 真实导出的工程；
+- `test/fixtures/broken`：包含损坏记录行，用于验证 R013 与容错。
 
 ---
 

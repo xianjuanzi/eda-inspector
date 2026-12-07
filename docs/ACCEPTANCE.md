@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- |
 | A01 | 零依赖可运行 | `node bin/eda-inspector.js --help` | 无需 `npm install` 即可输出帮助 | 帮助正常输出 | 通过 |
 | A02 | 识别 `.eprj3` 工程 | `node bin/eda-inspector.js check demo/starwing-board` | 正确识别工程名、原理图数量、PCB 数量 | 星翼控制板 / 3 页 / 1 PCB | 通过 |
-| A03 | 日志格式解析 | `npm test` 中“解析单行记录”“最终一致性”“删除记录”用例 | ticket 覆盖、client 决胜、删除语义均正确 | 13/13 通过 | 通过 |
+| A03 | 日志格式解析 | `npm test` 中“解析单行记录”“最终一致性”“删除记录”用例 | ticket 覆盖、client 决胜、删除语义均正确 | 15/15 通过 | 通过 |
 | A04 | 器件与网络抽取 | 健康夹具工程 | 4 个器件、4 条网络、封装与型号完整 | 与预期一致 | 通过 |
 | A05 | 缺陷检出能力 | 缺陷夹具工程 | 命中 R004/R005/R006/R007/R008/R009/R010/R011/R012 共 9 条规则 | 全部命中 | 通过 |
 | A06 | 无误报 | 健康夹具工程 | 0 错误、0 警告、得分 100、等级 A | 100 分 A 级 | 通过 |
@@ -21,15 +21,20 @@
 | A13 | 异常友好 | 传入不存在路径 | 中文提示，无堆栈 | 提示“工程路径不存在” | 通过 |
 | A14 | 性能 | 14 器件演示工程体检 | 单次运行 < 1 秒 | 约 0.05 秒 | 通过 |
 | A15 | 真实工程兼容 | `check test/fixtures/real` | 正确解析 4.1.126 导出的器件、封装、型号与图页标题 | R1 / PX9210K / BGA-96… / 10k / P1 | 通过 |
+| A16 | 跨工程复用 | `check demo/power-board --bom demo/power-board/Bom.csv` | 无需改配置，同一套规则在另一块板命中断言缺陷 | 45 分 D，命中 R004/R005/R006/R007/R008/R009/R010/R011/R012 | 通过 |
+| A17 | 损坏记录容错 | `check test/fixtures/broken` | 定位到具体行号，其余记录继续解析 | R013 命中，报告正常输出 | 通过 |
+| A18 | 结论不误导 | `check` 含错误工程 / 0 器件工程 | 有错误时最高 B；0 器件标 D 无法评估 | 92 分显示 B（存在错误）；`.eprj2` 目录显示 D 无法评估 | 通过 |
 
 ## 复现步骤（评审可直接照做）
 
 ```bash
-git clone <仓库地址> eda-inspector
+git clone https://github.com/xianjuanzi/eda-inspector.git
 cd eda-inspector
-node --test                     # 期望 13 个用例全部通过
+node --test                     # 期望 15 个用例全部通过
 node bin/eda-inspector.js check demo/starwing-board --html demo/report.html
+node bin/eda-inspector.js check demo/power-board --bom demo/power-board/Bom.csv
 node bin/eda-inspector.js check test/fixtures/defective --bom test/fixtures/defective/Bom.csv
+node bin/eda-inspector.js check test/fixtures/broken
 ```
 
 ## 说明
