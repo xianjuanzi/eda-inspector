@@ -102,6 +102,7 @@
   - 新增 `src/mcp/server.js`：基于 stdio 的 MCP Server，暴露 `inspect_project`、`diff_projects`、`list_rules` 三个工具，stdout 仅输出 JSON-RPC，错误以 `isError` 返回而不退出进程；
   - 新增 `demo/starwing-board-fixed`：把控制板的 3 个问题按建议修复，用于演示 81 分 B → 100 分 A 的改版闭环；
   - 新增 `docs/MCP.md`：客户端配置、工具说明、真实调用示例与排查表；
+  - 新增 `demo/mcp-demo.js`：可直接运行的最小 MCP 客户端示例（握手 → 工具清单 → 体检 → 改版复验）；
   - README、CASES、验收表同步补充 MCP 与改版复验，版本号升到 0.5.0。
 - 验证：
   - `node --test` → 25 passed / 0 failed（新增 10 个：4 个改版对比 + 6 个 MCP 集成）；

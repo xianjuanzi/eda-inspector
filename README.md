@@ -139,6 +139,9 @@ node bin/eda-inspector.js diff demo/starwing-board demo/starwing-board-fixed
 # 6. 作为 MCP Server 提供给 AI Agent
 node bin/eda-inspector.js mcp
 
+# 7. MCP 客户端示例：Agent 调用体检与改版复验
+node demo/mcp-demo.js
+
 # 录屏演示：按回车逐步执行全部命令，避免录制时敲错
 powershell -ExecutionPolicy Bypass -File demo/run-demo.ps1
 ```

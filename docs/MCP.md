@@ -52,6 +52,30 @@ const report = inspect('./MyBoard', { bom: './Bom.csv' });
 console.log(report.score.score, report.score.grade, report.score.counts);
 ```
 
+### 最小可运行示例
+
+```bash
+node demo/mcp-demo.js
+```
+
+脚本会启动 MCP Server，依次完成握手、列出工具、体检控制板、改版复验，输出：
+
+```
+[1] initialize  建立连接
+    协议版本 2024-11-05，服务 eda-inspector v0.5.0
+[2] tools/list  查看可用工具
+    - inspect_project：体检一个嘉立创EDA专业版工程…
+    - diff_projects：对比同一工程改版前后的两个版本…
+    - list_rules：列出内置的全部检查规则…
+[3] tools/call  inspect_project 体检控制板
+    星翼控制板：81 分 B，错误 2 / 警告 1
+    × [R007] 器件未绑定封装：R3
+    × [R009] 存在 1 段未命名导线
+[4] tools/call  diff_projects 改版复验
+    改版前 81 分 B → 改版后 100 分 A
+    已修复 3，新增 0，仍存在 0
+```
+
 ## 3. 提供的工具
 
 | 工具 | 入参 | 返回 |
