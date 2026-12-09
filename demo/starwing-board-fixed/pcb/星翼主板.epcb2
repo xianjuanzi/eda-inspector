@@ -1,0 +1,18 @@
+{"type":"DOCHEAD","ticket":1}||{"docType":"PCB","uuid":"bb00000000000001","client":"0"}|
+{"type":"META","ticket":1}||{"name":"星翼主板","board":"bb000000000000ff"}|
+{"type":"COMPONENT","ticket":2,"id":"kk00000000000001"}||{"partId":"","x":100,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"TYPE-C-16P","FootprintName":"USB-C-16P","Designator":"J1","Value":"USB-C 16P"},"zIndex":1}|
+{"type":"COMPONENT","ticket":3,"id":"kk00000000000002"}||{"partId":"","x":180,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"SY8088","FootprintName":"SOT-23-5","Designator":"U1","Value":"SY8088"},"zIndex":2}|
+{"type":"COMPONENT","ticket":4,"id":"kk00000000000003"}||{"partId":"","x":260,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"22uF","FootprintName":"C0805","Designator":"C1","Value":"22uF"},"zIndex":3}|
+{"type":"COMPONENT","ticket":5,"id":"kk00000000000004"}||{"partId":"","x":340,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10uF","FootprintName":"C0603","Designator":"C2","Value":"10uF"},"zIndex":4}|
+{"type":"COMPONENT","ticket":6,"id":"kk00000000000005"}||{"partId":"","x":420,"y":80,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100k","FootprintName":"R0603","Designator":"R1","Value":"100k"},"zIndex":5}|
+{"type":"COMPONENT","ticket":7,"id":"kk00000000000011"}||{"partId":"","x":100,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"STM32F103C8T6","FootprintName":"LQFP-48","Designator":"U2","Value":"STM32F103C8T6"},"zIndex":6}|
+{"type":"COMPONENT","ticket":8,"id":"kk00000000000012"}||{"partId":"","x":180,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"8MHz","FootprintName":"HC-49S","Designator":"Y1","Value":"8MHz"},"zIndex":7}|
+{"type":"COMPONENT","ticket":9,"id":"kk00000000000013"}||{"partId":"","x":260,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"22pF","FootprintName":"C0603","Designator":"C4","Value":"22pF"},"zIndex":8}|
+{"type":"COMPONENT","ticket":10,"id":"kk00000000000014"}||{"partId":"","x":340,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"22pF","FootprintName":"C0603","Designator":"C5","Value":"22pF"},"zIndex":9}|
+{"type":"COMPONENT","ticket":11,"id":"kk00000000000015"}||{"partId":"","x":420,"y":180,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"10k","FootprintName":"R0603","Designator":"R2","Value":"10k"},"zIndex":10}|
+{"type":"COMPONENT","ticket":12,"id":"kk00000000000021"}||{"partId":"","x":100,"y":280,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"USBLC6-2SC6","FootprintName":"SOT-23-6","Designator":"D1","Value":"USBLC6-2SC6"},"zIndex":11}|
+{"type":"COMPONENT","ticket":13,"id":"kk00000000000022"}||{"partId":"","x":180,"y":280,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"LED-BLUE","FootprintName":"LED0805","Designator":"LED1","Value":"LED-BLUE"},"zIndex":12}|
+{"type":"COMPONENT","ticket":14,"id":"kk00000000000023"}||{"partId":"","x":260,"y":280,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"1k","FootprintName":"R0603","Designator":"R3","Value":"1k"},"zIndex":13}|
+{"type":"COMPONENT","ticket":15,"id":"kk00000000000024"}||{"partId":"","x":340,"y":280,"rotation":0,"isMirror":false,"attrs":{"DeviceName":"100nF","FootprintName":"C0603","Designator":"C3","Value":"100nF"},"zIndex":14}|
+{"type":"WIRE","ticket":16,"id":"kk00000000000031"}||{"net":"GND"}|
+{"type":"WIRE","ticket":17,"id":"kk00000000000032"}||{"net":"VCC_3V3"}|

@@ -1,7 +1,7 @@
 ﻿{
   "name": "eda-inspector",
-  "version": "0.4.0",
-  "description": "嘉立创EDA专业版工程体检官：一键扫描 .eprj3 工程，定位位号、封装、网络与 BOM 问题并生成可视化报告",
+  "version": "0.5.0",
+  "description": "嘉立创EDA专业版工程体检官：一键扫描 .eprj3 工程，定位位号、封装、网络与 BOM 问题，支持改版复验，并可作为 MCP Server 供 AI Agent 调用",
   "main": "src/index.js",
   "bin": {
     "eda-inspector": "bin/eda-inspector.js"
@@ -9,6 +9,8 @@
   "scripts": {
     "test": "node --test",
     "demo": "node bin/eda-inspector.js check demo/starwing-board --html demo/report.html",
+    "diff": "node bin/eda-inspector.js diff demo/starwing-board demo/starwing-board-fixed",
+    "mcp": "node bin/eda-inspector.js mcp",
     "selfcheck": "node bin/eda-inspector.js check test/fixtures/defective --html test/fixtures/defective-report.html"
   },
   "engines": {

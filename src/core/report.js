@@ -4,7 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const { scoreFindings } = require('./score');
 
-const TOOL = { name: '嘉立创EDA 工程体检官', package: 'eda-inspector', version: '0.4.0' };
+const TOOL = { name: '嘉立创EDA 工程体检官', package: 'eda-inspector', version: '0.5.0' };
 const SEVERITY_ORDER = { error: 0, warning: 1, info: 2 };
 const SEVERITY_TEXT = { error: '错误', warning: '警告', info: '提示' };
 

@@ -5,10 +5,11 @@
 > 面向嘉立创EDA专业版 `.eprj3` 工程的自动化体检工具：一条命令扫出位号重复、封装缺失、悬空导线、网络命名不规范、BOM 对不上、PCB 未同步等问题，并生成可直接发给同事的 HTML 报告。
 
 - 参赛赛道：**工具生态赛道**
-- 作品形态：**CLI 工具 + 规则引擎 + 可视化报告**
+- 作品形态：**CLI 工具 + 规则引擎 + 可视化报告 + MCP Server**
 - 依赖：**Node.js 18+，零第三方依赖**
 - 数据来源：**直接解析 `.eprj3` 文件夹工程**，可选接入 **嘉立创EDA CLI** 执行官方 DRC
-- 演示视频：**[v0.4.0 演示视频](https://github.com/xianjuanzi/eda-inspector/releases/tag/v0.4.0)**
+- AI Agent 接入：**`eda-inspector mcp`** 以 MCP Server 方式运行，Claude Code / Trae / Codex 等客户端可直接调用
+- 演示视频：**[v0.5.0 演示视频](https://github.com/xianjuanzi/eda-inspector/releases/tag/v0.5.0)**
 
 ---
 
@@ -64,11 +65,47 @@
 | 工程 | 类型 | 结果 |
 | --- | --- | --- |
 | `demo/starwing-board` | 3 页原理图 + PCB 控制板 | 81 分 B（缺封装、悬空导线、网络名不规范） |
+| `demo/starwing-board-fixed` | 同类控制板的**修复版**，用于改版复验 | 100 分 A（3 项问题全部闭环） |
 | `demo/power-board` | 2 页原理图 + 4 层 PCB 电源板 | 45 分 D（跨页位号重复、BOM 缺项/多项、PCB 未同步） |
 | `test/fixtures/clean` | 健康对照板 | 100 分 A，无误报 |
 | `test/fixtures/real` | 4.1.126 真实导出工程 | 离线 100 分 A；实时 97 分 A（5 条官方 DRC 告警） |
 | `test/fixtures/broken` | 记录行损坏 | R013 定位到行号，不中断体检 |
 | 仅含 `.eprj2` 的目录 | 不支持格式 | R001 + R003，等级 D「无法评估」 |
+
+### 改版复验（diff）
+
+```bash
+node bin/eda-inspector.js diff demo/starwing-board demo/starwing-board-fixed
+```
+
+输出「已修复 / 新增 / 仍存在」三组问题与分数变化，用于确认改版是否闭环：
+
+```
+改版前  星翼控制板  81 / 100  B
+改版后  星翼控制板（修复版）  100 / 100  A
+分数变化  +19 分    错误 -2   警告 -1
+结果    已修复 3   新增 0   仍存在 0
+改版已闭环：上一轮检出的问题全部修复，未引入新问题。
+```
+
+### MCP Server（供 AI Agent 调用）
+
+```bash
+node bin/eda-inspector.js mcp
+```
+
+以 stdio 方式提供 3 个工具：`inspect_project`（体检并返回分数与问题明细）、`diff_projects`（改版复验）、`list_rules`（规则清单）。客户端配置示例见 [docs/MCP.md](docs/MCP.md)：
+
+```json
+{
+  "mcpServers": {
+    "eda-inspector": {
+      "command": "node",
+      "args": ["D:/tools/eda-inspector/bin/eda-inspector.js", "mcp"]
+    }
+  }
+}
+```
 
 ---
 
@@ -95,6 +132,12 @@ node bin/eda-inspector.js check demo/starwing-board --html demo/report.html
 
 # 4. 换一块板验证同一套规则（含 BOM 比对）
 node bin/eda-inspector.js check demo/power-board --bom demo/power-board/Bom.csv
+
+# 5. 改版复验：确认修复版已闭环
+node bin/eda-inspector.js diff demo/starwing-board demo/starwing-board-fixed
+
+# 6. 作为 MCP Server 提供给 AI Agent
+node bin/eda-inspector.js mcp
 
 # 录屏演示：按回车逐步执行全部命令，避免录制时敲错
 powershell -ExecutionPolicy Bypass -File demo/run-demo.ps1
@@ -191,11 +234,14 @@ eda-inspector/
 │   │   ├── extract.js          器件 / 导线 / 网络抽取
 │   │   ├── rules.js            14 条体检规则
 │   │   ├── score.js            评分与等级
+│   │   ├── diff.js             改版复验：已修复 / 新增 / 仍存在
 │   │   └── report.js           文本 / JSON / HTML 报告
+│   ├── mcp/server.js           MCP Server（stdio，3 个工具）
 │   └── cli/bridge.js           lceda-pro CLI 桥接（doctor/open/invoke/close）
 ├── demo/starwing-board/        演示工程（3 页原理图 + 1 块 PCB）
+├── demo/starwing-board-fixed/  同上工程的修复版，用于改版复验
 ├── demo/power-board/           第二个案例：4 层电源板（不同缺陷组合）
-├── test/                       15 个自动化测试 + 4 套夹具工程（含真实导出工程）
+├── test/                       25 个自动化测试 + 4 套夹具工程（含真实导出工程）
 └── docs/                       验收表、多工程案例、设计说明、演示脚本、立项与提交文案
 ```
 
@@ -209,7 +255,7 @@ npm test
 node --test
 ```
 
-预期结果：**15 个测试全部通过（15 passed / 0 failed）**。
+预期结果：**25 个测试全部通过（25 passed / 0 failed）**。
 
 覆盖点：
 
@@ -221,7 +267,9 @@ node --test
 - 真实导出工程字段兼容；
 - 损坏记录命中 R013；
 - 不支持格式给出明确提示；
-- HTML / JSON 报告产物。
+- HTML / JSON 报告产物；
+- 改版复验：修复版 81 → 100 分、3 项已修复 0 项新增，提示类问题不产生噪声；
+- MCP：握手、工具清单、体检调用、改版复验调用、错误路径、未知方法与非法 JSON 容错。
 
 夹具工程：
 
@@ -247,7 +295,8 @@ node --test
 - [ ] 规则配置文件 `.eda-inspector.json`，支持按项目开关规则
 - [ ] Markdown / SARIF 报告，便于接入 GitHub Code Scanning
 - [ ] 一键生成修复脚本（批量补封装、批量重编号）
-- [ ] 包装为 MCP Server，供 AI 编程助手直接调用
+- [x] 包装为 MCP Server，供 AI 编程助手直接调用
+- [x] 改版复验：对比两个版本，输出已修复 / 新增 / 仍存在
 
 ---
 

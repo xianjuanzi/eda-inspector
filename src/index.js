@@ -4,6 +4,7 @@ const { loadProject } = require('./core/project');
 const { extractDesign } = require('./core/extract');
 const { runRules, RULES } = require('./core/rules');
 const { buildReport } = require('./core/report');
+const { compareReports } = require('./core/diff');
 const { detectCli, inspectWithCli, drcFindings } = require('./cli/bridge');
 
 /**
@@ -69,11 +70,24 @@ function inspect(projectPath, options = {}) {
   return report;
 }
 
+/**
+ * 对比同一工程的两个版本，用于改版后复验。
+ * @param {string} beforePath 改版前工程
+ * @param {string} afterPath 改版后工程
+ * @param {object} [options] 同 inspect 的选项
+ * @returns {object} 差量结果
+ */
+function diffProjects(beforePath, afterPath, options = {}) {
+  return compareReports(inspect(beforePath, options), inspect(afterPath, options));
+}
+
 module.exports = {
   inspect,
+  diffProjects,
   loadProject,
   extractDesign,
   runRules,
+  compareReports,
   RULES,
   detectCli,
 };

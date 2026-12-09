@@ -1,0 +1,7 @@
+{
+  "name": "星翼控制板（修复版）",
+  "version": "1.0.0",
+  "description": "演示用 3 页原理图 + 1 块 PCB，已修复演示工程中的位号、封装与网络问题",
+  "boards": ["bb000000000000ff"],
+  "createdBy": "eda-inspector demo"
+}

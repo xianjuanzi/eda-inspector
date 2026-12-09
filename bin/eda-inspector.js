@@ -2,17 +2,20 @@
 'use strict';
 
 const path = require('path');
-const { inspect, RULES, detectCli } = require('../src/index');
+const { inspect, diffProjects, RULES, detectCli } = require('../src/index');
 const { renderText, writeReport, TOOL } = require('../src/core/report');
+const { renderDiffText } = require('../src/core/diff');
 
 const HELP = `
 ${TOOL.name} v${TOOL.version}
 
 用法：
   eda-inspector check <工程目录|.eprj3> [选项]   体检指定工程
-  eda-inspector rules                            列出全部检查规则
-  eda-inspector doctor                           检测嘉立创EDA CLI 是否可用
-  eda-inspector demo                             体检内置演示工程
+  eda-inspector diff <改版前工程> <改版后工程>   对比两个版本，确认问题已闭环
+  eda-inspector mcp                             以 MCP Server 方式运行，供 AI Agent 调用
+  eda-inspector rules                           列出全部检查规则
+  eda-inspector doctor                          检测嘉立创EDA CLI 是否可用
+  eda-inspector demo                            体检内置演示工程
 
 check 选项：
   --html <文件>     输出 HTML 可视化报告
@@ -22,9 +25,16 @@ check 选项：
   --fail-on <级别>  error（默认）| warning | none，决定退出码
   --no-color        关闭终端颜色
 
+diff 选项：
+  --bom <文件>      参与 BOM 一致性检查
+  --json <文件>     输出差量 JSON
+  --no-color        关闭终端颜色
+
 示例：
   eda-inspector check ./MyBoard --html report.html
   eda-inspector check ./MyBoard --bom Bom.csv --engine auto
+  eda-inspector diff ./MyBoard-v1 ./MyBoard-v2
+  eda-inspector mcp
 `;
 
 /**
@@ -58,7 +68,7 @@ function parseArgs(argv) {
     }
   }
 
-  return { command, target: rest[0], flags };
+  return { command, target: rest[0], rest, flags };
 }
 
 function printRules() {
@@ -130,8 +140,40 @@ function runCheck(target, flags) {
   return 0;
 }
 
+function runDiff(positionals, flags) {
+  const [before, after] = positionals;
+  if (!before || !after) {
+    console.error('缺少工程路径。用法：eda-inspector diff <改版前工程> <改版后工程>');
+    return 2;
+  }
+
+  let diff;
+  try {
+    diff = diffProjects(path.resolve(before), path.resolve(after), {
+      engine: flags.engine || 'file',
+      bom: flags.bom ? path.resolve(flags.bom) : undefined,
+    });
+  } catch (err) {
+    console.error(
+      err.code === 'PROJECT_NOT_FOUND' ? err.message : '改版复验过程中出现异常：' + err.message
+    );
+    return 2;
+  }
+
+  console.log(renderDiffText(diff, { color: flags.color !== false && !!process.stdout.isTTY }));
+
+  if (flags.json) {
+    const target = path.resolve(flags.json);
+    require('fs').mkdirSync(path.dirname(target), { recursive: true });
+    require('fs').writeFileSync(target, JSON.stringify(diff, null, 2), 'utf8');
+    console.log('差量 JSON：' + target);
+  }
+
+  return diff.after.counts.error ? 1 : 0;
+}
+
 function main() {
-  const { command, target, flags } = parseArgs(process.argv);
+  const { command, target, rest, flags } = parseArgs(process.argv);
 
   if (command === 'help' || command === '--help' || command === '-h' || flags.help) {
     console.log(HELP);
@@ -145,12 +187,19 @@ function main() {
     printDoctor();
     return 0;
   }
+  if (command === 'mcp') {
+    require('../src/mcp/server').startServer();
+    return 0;
+  }
   if (command === 'demo') {
     const demo = path.resolve(__dirname, '..', 'demo', 'starwing-board');
     return runCheck(demo, { ...flags, html: flags.html || path.resolve('demo-report.html') });
   }
   if (command === 'check') {
     return runCheck(target, flags);
+  }
+  if (command === 'diff') {
+    return runDiff(rest, flags);
   }
 
   console.log(HELP);

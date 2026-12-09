@@ -91,3 +91,22 @@
 - 下一步：
   - 同步更新演示视频中的测试数量与片头片尾；
   - 整理作品提交文案，在赛事页提交。
+
+---
+
+## 2026-12-09
+
+- 目标：按赛事「AI 驱动硬件开发工具生态」定位补强能力，让工具能被 AI Agent 直接调用，并支持改版后的闭环复验。
+- 完成：
+  - 新增 `diff` 子命令与 `src/core/diff.js`：对比同一工程改版前后两个版本，输出「已修复 / 新增 / 仍存在」与分数变化；按「规则 + 问题描述 + 明细」匹配，不使用行号，避免重新排版产生假差异；提示类（R014 工程规模）不参与对比；
+  - 新增 `src/mcp/server.js`：基于 stdio 的 MCP Server，暴露 `inspect_project`、`diff_projects`、`list_rules` 三个工具，stdout 仅输出 JSON-RPC，错误以 `isError` 返回而不退出进程；
+  - 新增 `demo/starwing-board-fixed`：把控制板的 3 个问题按建议修复，用于演示 81 分 B → 100 分 A 的改版闭环；
+  - 新增 `docs/MCP.md`：客户端配置、工具说明、真实调用示例与排查表；
+  - README、CASES、验收表同步补充 MCP 与改版复验，版本号升到 0.5.0。
+- 验证：
+  - `node --test` → 25 passed / 0 failed（新增 10 个：4 个改版对比 + 6 个 MCP 集成）；
+  - `node bin/eda-inspector.js diff demo/starwing-board demo/starwing-board-fixed` → 81 B → 100 A，已修复 3、新增 0、仍存在 0，退出码 0；
+  - MCP 实测：`initialize` 返回协议 2024-11-05，`tools/list` 返回 3 个工具，`inspect_project` 返回 81 分 B 与逐条建议，非法 JSON 返回 -32700 后服务继续可用。
+- 下一步：
+  - 更新演示视频，加入改版复验与 MCP 片段；
+  - 发布 v0.5.0 Release 并在赛事页提交。
