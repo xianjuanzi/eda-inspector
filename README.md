@@ -11,6 +11,20 @@
 - AI Agent 接入：**`eda-inspector mcp`** 以 MCP Server 方式运行，Claude Code / Trae / Codex 等客户端可直接调用
 - 演示视频：**[v0.5.0 演示视频](https://github.com/xianjuanzi/eda-inspector/releases/tag/v0.5.0)**
 
+## 0. 评审材料索引
+
+| 评审要点 | 材料位置 |
+| --- | --- |
+| 中文 README、安装步骤与运行命令 | 本文件「快速开始」「常用命令」 |
+| 目标验收表 | **[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)**（A01–A22，逐项通过标准与实测结果） |
+| 测试案例（7 个，含运行命令与预期结果） | **[docs/CASES.md](docs/CASES.md)**，夹具位于 `demo/` 与 `test/fixtures/` |
+| 自动化测试 | `node --test`，25 个用例 |
+| 开发记录（真实连续 Commit） | **[docs/DEVLOG.md](docs/DEVLOG.md)** 与本仓库 Commit 历史 |
+| MCP 接入说明 | **[docs/MCP.md](docs/MCP.md)** |
+| 演示视频脚本与检查清单 | **[docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)** |
+
+安装步骤：装好 **Node.js 18+** 即可，**无需 `npm install`**（零第三方依赖），克隆后直接运行下面「快速开始」中的命令。
+
 ---
 
 ## 1. 为什么需要它
@@ -60,7 +74,7 @@
 
 ## 2.1 多工程案例（通用性验证）
 
-同一套规则已在 6 个相互独立的工程上验证，覆盖不同板型、不同缺陷组合和异常输入，详见 **[docs/CASES.md](docs/CASES.md)**：
+同一套规则已在 7 个相互独立的案例上验证，覆盖不同板型、不同缺陷组合、改版复验和异常输入，详见 **[docs/CASES.md](docs/CASES.md)**：
 
 | 工程 | 类型 | 结果 |
 | --- | --- | --- |
